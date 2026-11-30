@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://tl4ug3tg6hhy"]
+
+[ext_resource type="Script" uid="uid://bms2ym7xl38wy" path="res://assets/vfx/vfx_flame.gd" id="1_1dlw3"]
+[ext_resource type="Texture2D" uid="uid://d3nf1er6vsqu4" path="res://assets/vfx/game_asset_sprite_sheet_flame.png" id="1_603nu"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tw6pc"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 0.01
+initial_velocity_max = 0.049999997
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aef82"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5686275)
+albedo_texture = ExtResource("1_603nu")
+texture_filter = 1
+billboard_mode = 3
+particles_anim_h_frames = 5
+particles_anim_v_frames = 5
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_d3wnt"]
+material = SubResource("StandardMaterial3D_aef82")
+size = Vector2(0.6, 0.4)
+
+[node name="VfxFlame" type="Node3D" unique_id=1354851014]
+script = ExtResource("1_1dlw3")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=246792245]
+amount = 3
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_tw6pc")
+draw_pass_1 = SubResource("QuadMesh_d3wnt")

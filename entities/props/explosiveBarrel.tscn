@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://n3fd1cd511bi" path="res://assets/models/game_asset_explosive_barrel.glb" id="1_2egva"]
 [ext_resource type="Script" uid="uid://jeh3jgk2jads" path="res://entities/props/explosive_barrel.gd" id="1_eo2bt"]
 [ext_resource type="Texture2D" uid="uid://babfds15b3hkq" path="res://assets/models/game_asset_explosive_barrel_texture_explosive_barrel.png" id="3_kfqbx"]
+[ext_resource type="PackedScene" uid="uid://tl4ug3tg6hhy" path="res://assets/vfx/VFXFlame.tscn" id="4_oxj55"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18m7t"]
 shading_mode = 2
@@ -28,5 +29,13 @@ material_override = SubResource("StandardMaterial3D_18m7t")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1133141254]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.001159668, 0)
 shape = SubResource("CylinderShape3D_d3wnt")
+
+[node name="Timer" type="Timer" parent="." unique_id=558123788]
+
+[node name="VfxFlame" parent="." unique_id=1354851014 instance=ExtResource("4_oxj55")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+emitting = false
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 
 [editable path="game_asset_explosive_barrel"]
