@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c7fv7a6f4w7o4"]
+
+[ext_resource type="Shader" uid="uid://cu2jcoaanflox" path="res://assets/shaders/crt_filter.gdshader" id="1_rcyre"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k60jf"]
+shader = ExtResource("1_rcyre")
+shader_parameter/blur_strength = 0.75
+shader_parameter/aberration = 0.5
+shader_parameter/vignette_strength = 0.5
+shader_parameter/curvature = 0.025
+shader_parameter/scanline_strength = 0.1
+
+[node name="CrtFilter" type="CanvasLayer" unique_id=908564510]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=808161393]
+material = SubResource("ShaderMaterial_k60jf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

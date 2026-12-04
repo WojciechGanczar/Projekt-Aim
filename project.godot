@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://b738lvq24pp82"
 VfxManager="*uid://dg57ir7y8lvwj"
+CrtFilter="*uid://c7fv7a6f4w7o4"
 
 [display]
 
